@@ -44,6 +44,11 @@ spec:
         - name: iroh-gateway
           image: registry.ankra.cloud/org-ebd4ef7e-c8d3-408e-b539-7a6443df77a0/iroh-gateway:${{ ankra.image_tag }}
           imagePullPolicy: IfNotPresent
+          args:
+            - "--bind-addr"
+            - "::"
+            - "--key-file"
+            - "/data/gateway_key"
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
@@ -62,6 +67,8 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: data
+              mountPath: /data
           startupProbe:
             tcpSocket:
               port: http
@@ -87,4 +94,6 @@ spec:
               memory: 512Mi
       volumes:
         - name: tmp
+          emptyDir: {}
+        - name: data
           emptyDir: {}
